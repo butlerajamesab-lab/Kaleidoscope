@@ -153,19 +153,19 @@ function boundedScenarioState(platform) {
   }));
 }
 
-const signinGateConfig = lighthouse_signin_gate_config();
-const signinGate = create_lighthouse_signin_gate({
-  config: signinGateConfig,
+const signin_gate_config = lighthouse_signin_gate_config();
+const signin_gate = create_lighthouse_signin_gate({
+  config: signin_gate_config,
   delivery_path: CIVIC_GENOME_DELIVERY_PATH,
-  verify: signinGateConfig.enabled ? create_session_verifier(signinGateConfig) : async () => null
+  verify: signin_gate_config.enabled ? create_session_verifier(signin_gate_config) : async () => null
 });
 
 const server = http.createServer(async (req, res) => {
   try {
-    const gateResponse = await signinGate(req);
-    if (gateResponse) {
-      res.writeHead(gateResponse.status, gateResponse.headers);
-      return res.end(gateResponse.body);
+    const gate_response = await signin_gate(req);
+    if (gate_response) {
+      res.writeHead(gate_response.status, gate_response.headers);
+      return res.end(gate_response.body);
     }
 
     const pathname = new URL(req.url ?? '/', 'http://localhost').pathname;
