@@ -40,6 +40,11 @@ import {
 import { stateResponseFixtures } from '../fixtures/state-response-guidance-rescission-partial.v1.mjs';
 import { STATE_RESPONSE_RESULT_PATH, resolveStateResponse } from './state-response-resolver.mjs';
 import { STATE_RESPONSE_FRONTEND_PATH, resolveStateResponseFrontendRequest } from './state-response-frontend-shell.mjs';
+import {
+  create_lighthouse_signin_gate,
+  create_session_verifier,
+  lighthouse_signin_gate_config
+} from './lighthouse-signin-gate.mjs';
 
 const PORT = Number.parseInt(process.env.PORT ?? '10000', 10);
 const ENGINE_VERSION = '0.1.4';
@@ -148,8 +153,21 @@ function boundedScenarioState(platform) {
   }));
 }
 
+const signin_gate_config = lighthouse_signin_gate_config();
+const signin_gate = create_lighthouse_signin_gate({
+  config: signin_gate_config,
+  delivery_path: CIVIC_GENOME_DELIVERY_PATH,
+  verify: signin_gate_config.enabled ? create_session_verifier(signin_gate_config) : async () => null
+});
+
 const server = http.createServer(async (req, res) => {
   try {
+    const gate_response = await signin_gate(req);
+    if (gate_response) {
+      res.writeHead(gate_response.status, gate_response.headers);
+      return res.end(gate_response.body);
+    }
+
     const pathname = new URL(req.url ?? '/', 'http://localhost').pathname;
 
     if (req.method === 'GET') {
