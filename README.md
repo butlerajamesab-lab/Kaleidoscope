@@ -1,3 +1,6 @@
+> **Not a product. Not for sale.**
+> Luminari is a free, non-commercial civic technology initiative of the Northwest Hope Foundation. This repository is published for transparency and inspection. It is not offered for sale or license, it is not listed on any marketplace, and no commercial or derivative use is permitted. See LICENSE.
+
 # Kaleidoscope
 
 **Status:** Staging foundation and deterministic scaffold v0.1.4. Typed diff, canonical hashing, complete source custody, authenticated Civic Genome snapshot validation, two bounded executable civic-change examples with citizen-first detail surfaces, Legislative Consequence Stages 1–3, deterministic no-write persistence preflight, and the read-only Kaleidoscope platform workspace are source-controlled. The append-only Kaleidoscope Supabase projection substrate is applied and empty. A governed runtime persistence adapter, production projection capability, Legislative Consequence Stages 4–6, and a live accepted Civic Genome binding are not yet claimed.
